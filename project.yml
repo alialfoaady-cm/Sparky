@@ -1,0 +1,75 @@
+name: SparkTrip
+options:
+  bundleIdPrefix: com.alialfoaady
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Filled in by setup.sh (your Apple ID "Personal Team" ID). You can also pick it in Xcode.
+    DEVELOPMENT_TEAM: "__TEAM_ID__"
+
+targets:
+  SparkTrip:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Sparky
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocationWhenInUseUsageDescription: Sparky uses your location to find which store you're starting from.
+        NSPhotoLibraryUsageDescription: Pick a screenshot of a Spark offer to test the calculator.
+        NSPhotoLibraryAddUsageDescription: Save your Sparky screen recordings to Photos.
+    entitlements:
+      path: App/SparkTrip.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.alialfoaady.sparktrip
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alialfoaady.sparktrip
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - target: SparkTripBroadcast
+        embed: true
+
+  SparkTripBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Broadcast
+      - path: Shared
+    info:
+      path: Broadcast/Info.plist
+      properties:
+        CFBundleDisplayName: Sparky
+        NSLocationWhenInUseUsageDescription: Sparky uses your location to find which store you're starting from.
+        NSPhotoLibraryAddUsageDescription: Save your Sparky screen recordings to Photos.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer
+    entitlements:
+      path: Broadcast/SparkTripBroadcast.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.alialfoaady.sparktrip
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alialfoaady.sparktrip.broadcast
+        GENERATE_INFOPLIST_FILE: NO
+        APPLICATION_EXTENSION_API_ONLY: YES
